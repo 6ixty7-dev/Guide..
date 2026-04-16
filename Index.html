@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TailorBee \u2014 MVP Product Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5A800;
+    --yellow-dark: #C98C00;
+    --yellow-light: #FFF3CC;
+    --black: #111111;
+    --offwhite: #F5F2EB;
+    --white: #FFFFFF;
+    --gray: #3D3D3D;
+    --gray-light: #888;
+    --border: rgba(17,17,17,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--offwhite);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* \u2500\u2500 COVER \u2500\u2500 */
+  .cover {
+    background: var(--black);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10%;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: var(--yellow);
+    opacity: 0.08;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--yellow);
+    opacity: 0.05;
+  }
+  .cover-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 28px;
+    border: 1px solid var(--yellow);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+  .cover-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 9vw, 96px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .cover-logo span { color: var(--yellow); }
+  .cover-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .cover-meta-item strong {
+    display: block;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  /* \u2500\u2500 NAV \u2500\u2500 */
+  .toc {
+    background: var(--yellow);
+    padding: 60px 10%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+  .toc-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+  .toc a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--black);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 2px;
+    background: rgba(0,0,0,0.08);
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .toc a:hover { background: rgba(0,0,0,0.18); }
+
+  /* \u2500\u2500 SECTION WRAPPER \u2500\u2500 */
+  .section {
+    padding: 80px 10%;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:nth-child(even) { background: var(--white); }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--yellow-dark);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 36px;
+  }
+  .section-title span { color: var(--yellow); }
+
+  /* \u2500\u2500 CALLOUT \u2500\u2500 */
+  .callout {
+    background: var(--yellow);
+    border-radius: 4px;
+    padding: 22px 28px;
+    margin-bottom: 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+    line-height: 1.5;
+  }
+  .callout.dark {
+    background: var(--black);
+    color: var(--white);
+  }
+  .callout.dark span { color: var(--yellow); }
+  .callout.outline {
+    background: transparent;
+    border: 2px solid var(--yellow);
+    color: var(--black);
+  }
+
+  /* \u2500\u2500 PROSE \u2500\u2500 */
+  .prose p { margin-bottom: 16px; color: var(--gray); }
+  .prose strong { color: var(--black); }
+
+  /* \u2500\u2500 GRID \u2500\u2500 */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* \u2500\u2500 CARDS \u2500\u2500 */
+  .card {
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .card.yellow { background: var(--yellow); border-color: transparent; }
+  .card.dark { background: var(--black); color: var(--white); border-color: transparent; }
+  .card.dark .card-body { color: rgba(255,255,255,0.65); }
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+  .card.yellow .card-num { color: var(--black); }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .card.dark .card-title { color: var(--white); }
+  .card.yellow .card-title { color: var(--black); }
+  .card-body { font-size: 13.5px; color: var(--gray); line-height: 1.6; }
+
+  /* \u2500\u2500 FLOW DIAGRAM \u2500\u2500 */
+  .flow {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    background: var(--black);
+    color: #e0e0e0;
+    border-radius: 6px;
+    padding: 36px 40px;
+    line-height: 2;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .flow .y { color: var(--yellow); }
+  .flow .g { color: #88ff88; }
+  .flow .r { color: #ff8888; }
+  .flow .b { color: #88ccff; }
+  .flow .w { color: #ffffff; font-weight: 700; }
+
+  /* \u2500\u2500 STEP FLOW \u2500\u2500 */
+  .step-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .step-item {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+  .step-item:not(:last-child)::after {
+    content: '\u2192';
+    position: absolute;
+    right: -14px;
+    top: 22px;
+    font-size: 20px;
+    color: var(--yellow);
+    font-weight: 700;
+    z-index: 2;
+  }
+  @media (max-width: 700px) {
+    .step-item:not(:last-child)::after { content: '\u2193'; right: auto; top: auto; bottom: -14px; }
+    .step-flow { flex-direction: column; }
+  }
+  .step-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+  .step-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+  .step-desc { font-size: 12px; color: var(--gray-light); }
+
+  /* \u2500\u2500 CHECKLIST \u2500\u2500 */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    color: var(--gray);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check-icon.must { background: var(--yellow); color: var(--black); }
+  .check-icon.nice { background: #e0e0e0; color: var(--gray); }
+  .check-icon.future { background: var(--black); color: var(--yellow); }
+  .check-text strong { display: block; color: var(--black); font-size: 14px; }
+
+  /* \u2500\u2500 SCREEN MOCKUP \u2500\u2500 */
+  .screen {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+  .screen-bar {
+    background: var(--black);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .screen-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .screen-bar .screen-title-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    margin-left: 8px;
+    letter-spacing: 0.1em;
+  }
+  .screen-body {
+    padding: 28px;
+  }
+  .screen-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-bottom: 6px;
+  }
+  .screen-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+  .option-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .pill {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pill.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--black);
+    font-weight: 600;
+  }
+  .pill:not(.active):hover { border-color: var(--yellow); }
+  .cta-btn {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px 28px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .cta-btn.dark {
+    background: var(--black);
+    color: var(--yellow);
+  }
+
+  /* \u2500\u2500 TAILOR CARD MOCKUP \u2500\u2500 */
+  .tailor-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background: var(--offwhite);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .tailor-card:hover { border-color: var(--yellow); }
+  .tailor-card.selected { border-color: var(--yellow); background: var(--yellow-light); }
+  .tailor-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--yellow);
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .tailor-info { flex: 1; }
+  .tailor-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+  .tailor-spec { font-size: 12px; color: var(--gray-light); }
+  .tailor-rating { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: var(--yellow-dark); }
+  .tailor-price { font-size: 12px; color: var(--gray); }
+
+  /* \u2500\u2500 JOB CARD \u2500\u2500 */
+  .job-card {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  .job-card-header {
+    background: var(--yellow);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .job-card-header strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--black);
+  }
+  .job-card-id {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--black);
+    opacity: 0.6;
+  }
+  .job-card-body { padding: 24px; }
+  .job-row {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 8px 0;
+    gap: 12px;
+  }
+  .job-row:last-child { border-bottom: none; }
+  .job-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+    width: 130px;
+    flex-shrink: 0;
+  }
+  .job-val { color: rgba(255,255,255,0.85); }
+  .job-actions {
+    padding: 16px 24px;
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-accept {
+    background: #2db553;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-reject {
+    background: transparent;
+    color: #ff6b6b;
+    padding: 10px 22px;
+    border: 1.5px solid #ff6b6b;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* \u2500\u2500 STATUS TRACKER \u2500\u2500 */
+  .tracker { display: flex; flex-direction: column; gap: 0; }
+  .tracker-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+    position: relative;
+  }
+  .tracker-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 32px;
+    width: 2px;
+    height: calc(100% - 8px);
+    background: var(--border);
+  }
+  .tracker-step.done::before { background: var(--yellow); }
+  .tracker-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    background: var(--offwhite);
+    font-size: 13px;
+    z-index: 1;
+  }
+  .tracker-step.done .tracker-dot {
+    background: var(--yellow);
+    border-color: var(--yellow);
+  }
+  .tracker-step.active .tracker-dot {
+    border-color: var(--yellow);
+    background: var(--yellow-light);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,168,0,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(245,168,0,0); }
+  }
+  .tracker-content {}
+  .tracker-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .tracker-sub { font-size: 12px; color: var(--gray-light); }
+
+  /* \u2500\u2500 EDGE CASE CARDS \u2500\u2500 */
+  .edge-card {
+    border-left: 3px solid var(--yellow);
+    padding: 18px 20px;
+    background: var(--white);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 16px;
+  }
+  .edge-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .edge-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .edge-body { font-size: 13px; color: var(--gray); }
+
+  /* \u2500\u2500 DEV NOTES \u2500\u2500 */
+  .dev-block {
+    background: var(--black);
+    border-radius: 6px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .dev-block .dev-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+  .dev-block .dev-body {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .dev-block code {
+    font-family: 'Space Mono', monospace;
+    background: rgba(245,168,0,0.15);
+    color: var(--yellow);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 12px;
+  }
+
+  /* \u2500\u2500 WHY BOX \u2500\u2500 */
+  .why-box {
+    background: var(--yellow-light);
+    border: 1px dashed var(--yellow);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 13.5px;
+    color: var(--black);
+  }
+  .why-box .why-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--yellow-dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  /* \u2500\u2500 MICROCOPY TABLE \u2500\u2500 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gray-light);
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--yellow);
+    background: var(--offwhite);
+  }
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--gray);
+  }
+  td strong { color: var(--black); }
+  tr:last-child td { border-bottom: none; }
+  td code {
+    font-family: 'Space Mono', monospace;
+    font-size: 11.5px;
+    background: var(--yellow-light);
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--yellow-dark);
+  }
+
+  /* \u2500\u2500 DIVIDER \u2500\u2500 */
+  .divider {
+    height: 3px;
+    background: var(--yellow);
+    width: 48px;
+    margin: 20px 0 32px;
+    border-radius: 2px;
+  }
+
+  /* \u2500\u2500 FOOTER \u2500\u2500 */
+  .footer {
+    background: var(--black);
+    padding: 40px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--yellow); }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* sticky toc fix */
+  .toc { padding: 14px 10%; }
+</style>
+</head>
+<body>
+
+<!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 COVER -->
+<section class="cover">
+  <div class="cover-tag">\ud83d\udc1d Internal Document \u00b7 MVP Product Bible</div>
+  <div class="cover-logo">Tailor<span>Bee.</span></div>
+  <div class="cover-sub">Complete MVP Product Guide \u2014 From first click to delivered outfit. Everything a developer, designer, or founder needs to build it right, the first time.</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Version</strong>MVP v1.0</div>
+    <div class="cover-meta-item"><strong>Status</strong>Ready to Build</div>
+    <div class="cover-meta-item"><strong>Scope</strong>Website-First</div>
+    <div class="cover-meta-item"><strong>Market</strong>Kochi, Kerala \u2192 India</div>
+  </div>
+</section>
+
+<!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 TOC -->
+<nav class="toc">
+  <span class="toc-label">Jump to \u2192</span>
+  <a href="#overview">Overview</a>
+  <a href="#ux">UX Principles</a>
+  <a href="#userflow">User Flow</a>
+  <a href="#screens">Screens</a>
+  <a href="#tailor">Tailor Side</a>
+  <a href="#delivery">Delivery</a>
+  <a href="#tracking">Tracking</a>
+  <a href="#microcopy">Microcopy</a>
+  <a href="#flowcharts">Flowcharts</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#edgecases">Edge Cases</a>
+  <a href="#devnotes">Dev Notes</a>
+</nav>
+
+<!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 1. OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-num">01 \u00b7 Product Overview</div>
+  <h2 class="section-title">What is <span>TailorBee</span> and what must the MVP do?</h2>
+  <div class="divider"></div>
+
+  <div class="callout dark">
+    <span>TailorBee</span> is a doorstep garment care platform. The MVP must do ONE thing brilliantly: let a customer request a garment service in under 3 minutes, get matched to a nearby tailor, and have their clothes picked up, fixed, and delivered back \u2014 without the customer ever leaving home.
+  </div>
+
+  <div class="grid-3" style="margin-top: 28px;">
+    <div class="card dark">
+      <div class="card-num">01</div>
+      <div class="card-title">For the Customer</div>
+      <div class="card-body">Book garment services from home. No shop visits. Guided, simple experience. Real-time tracking.</div>
+    </div>
+    <div class="card yellow">
+      <div class="card-num">02</div>
+      <div class="card-title">For the Tailor</div>
+      <div class="card-body">Receive structured job cards. No customer management or logistics stress. Accept/reject in one tap.</div>
+    </div>
+    <div class="card dark">
+      <div class="card-num">03</div>
+      <div class="card-title">For TailorBee</div>
+      <div class="card-body">Own the logistics layer. Earn commission + delivery fee. Build density-first in Kochi before scaling.</div>
+    </div>
+  </div>
+
+  <div class="why-box" style="margin-top: 28px;">
+    <div class="why-label">\ud83c\udfaf North Star Metric for MVP</div>
+    <strong>Orders completed per week in one Kochi cluster.</strong> Everything in the MVP exists to drive this number. If a feature doesn't directly contribute \u2014 cut it.
+  </div>
+</section>
+
+<!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 2. UX PRINCIPLES -->
+<section class="section" id="ux">
+  <div class="section-num">02 \u00b7 UX Principles</div>
+  <h2 class="section-title">Why guided flow <span>beats</span> forms</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2">
+    <div>
+      <div class="callout outline" style="margin-bottom: 20px;">
+        \u274c <strong>The Old Way (Forms)</strong><br>
+        One long page. 15 fields. User stares at "Chest measurement" and has no idea. Closes tab.
+      </div>
+      <div class="callout" style="margin-bottom: 0;">
+        \u2705 <strong>The TailorBee Way (Guided Steps)</strong><br>
+        One question at a time. Cards to tap, not fields to type. Each step feels like a conversation.
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div class="card">
+        <div class="card-title">\ud83e\udde0 Reduce Cognitive Load</div>
+        <div class="card-body">Break every decision into the smallest possible unit. One screen = one choice. Never show what the user doesn't need yet.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">\u26a1 Show Progress Always</div>
+        <div class="card-body">A progress bar that moves with every tap gives dopamine. Users who see progress are 3x less likely to drop off.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">\ud83e\udd1d Build Trust Early</div>
+        <div class="card-body">Show tailor photos, real ratings, and specialization before asking for any commitment. "See before you book."</div>
+      </div>
+      <div class="card">
+        <div class="card-title">\ud83d\udcf1 Mobile First, Always</div>
+        <div class="card-body">80% of users will book from their phone while looking at a garment. Every tap target must be thumb-friendly (min 44px).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 3. USER FLOW -->
+<section class="section" id="userflow">
+  <div class="section-num">03 \u00b7 User Journey</div>
+  <h2 class="section-title">The complete <span>customer journey</span></h2>
+  <div class="divider"></div>
+
+  <div class="step-flow" style="margin-bottom: 40px;">
+    <div class="step-item">
+      <div class="step-circle">1</div>
+      <div class="step-label">Land on Homepage</div>
+      <div class="step-desc">See value prop + CTA</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">2</div>
+      <div class="step-label">Select Service</div>
+      <div class="step-desc">Alteration / Stitch / Custom</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <div class="step-label">Select Type</div>
+      <div class="step-desc">Blouse / Kurti / Pants\u2026</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">4</div>
+      <div class="step-label">Browse Tailors</div>
+      <div class="step-desc">Nearby, rated, available</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">5</div>
+      <div class="step-label">Guided Inputs</div>
+      <div class="step-desc">Measurements + preferences</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">6</div>
+      <div class="step-label">Confirm Order</div>
+      <div class="step-desc">Review + pay / pay on delivery</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">7</div>
+      <div class="step-label">Pickup & Track</div>
+      <div class="step-desc">Live status updates + chat</div>
+    </div>
+  </div>
+
+  <div class="why-box">
+    <div class="why-label">\ud83d\udca1 Why 7 steps?</div>
+    Each step removes one doubt. By step 6, the customer already knows their tailor by name, has seen ratings, and has answered every question in a way that felt natural \u2014 not bureaucratic. The order confirmation is a celebration, not a form submission.
+  </div>
+</section>
+
+<!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 4. SCREENS -->
+<section class="section" id="screens">
+  <div class="section-num">04 \u00b7 Detailed Screens</div>
+  <h2 class="section-title">Every screen, <span>step by step</span></h2>
+  <div class="divider"></div>
+
+  <!-- SCREEN 1: Homepage -->
+  <h3 style="font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 16px;">Screen 1 \u2014 Homepage</h3>
+  <div class="grid-2" style="margin-bottom: 40px;">
+    <div class="screen">
+      <div class="screen-bar">
+        <div class="screen-dot" style="background:#ff5f57"></div>
+        <div class="screen-dot" style="background:#febc2e"></div>
+        <div class="screen-dot" style="background:#28c840"></div>
+        <span class="screen-title-text">tailorbee.in \u2014 Homepage</span>
+      </div>
+      <div class="screen-body">
+        <div style="background: var(--black); border-radius: 6px; padding: 20px; margin-bottom: 16px; text-align: center;">
+          <div style="font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: white; margin-bottom: 6px;">Tailor<span style="color: var(--yellow)">Bee.</span></div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 14px;">Your outfit. Your door. Done.</div>
+          <button class="cta-btn" style="font-size: 13px; padding: 10px 22px;">Get Started \u2014 It's Free \u2192</button>
+        </div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray-light); margin-bottom: 10px;">What do you need?</div>
+        <div class="option-pills">
+          <span class="pill active">\u2702\ufe0f Alterations</span>
+          <span class="pill">\ud83e\uddf5 Stitching</span>
+          <span class="pill">\ud83d\udc57 Custom Design</span>
+          <span class="pill">\ud83e\uddfa Dry Cleaning</span>
+          <span class="pill">\ud83d\udc5f Shoe Care</span>
+        </div>
+        <div style="font-size: 12px; color: var(--gray-light); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">\u2605\u2605\u2605\u2605\u2605 Trusted by 500+ customers in Kochi</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>Hero Section goal:</strong> Answer "what is this?" in 3 seconds. The headline is the product. The sub-headline is the promise.</p>
+      <div class="why-box">
+        <div class="why-label">Why pill selectors on homepage?</div>
+        Clicking a service pill immediately personalizes the experience. The tailor list that follows shows only relevant specialists. This one choice removes 2 screens of friction downstream.
+      </div>
+      <p><strong>Trust signals below the fold:</strong> Rating count, partner logos, "How it works" in 3 bullet points. Keep it short \u2014 the user came to book, not to read.</p>
+      <p><strong>Sticky CTA:</strong> On mobile, "Book a Service" button stays fixed at the bottom of the screen throughout the homepage scroll.</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Service Type -->
+  <h3 style="font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 16px;">Screen 2 \u2014 Select Service Type</h3>
+  <div class="grid-2" style="margin-bottom: 40px;">
+    <div class="screen">
+      <div class="screen-bar">
+        <div class="screen-dot" style="background:#ff5f57"></div>
+        <div class="screen-dot" style="background:#febc2e"></div>
+        <div class="screen-dot" style="background:#28c840"></div>
+        <span class="screen-title-text">Step 2 of 5 \u2014 What needs altering?</span>
+      </div>
+      <div class="screen-body">
+        <div style="background: var(--yellow); border-radius: 3px; height: 4
